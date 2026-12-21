@@ -18,5 +18,7 @@ metadata:
 3. **叠加 Multica 协作层（仅增不覆）**：
    - 将 `skeleton/docs/multica-collab.md` 拷贝到仓库 `docs/multica-collab.md`，替换 `{{MR_TARGET_BRANCH}}` 并与 `multica agent list` 对齐 4 角色速查表；
    - 在根目录 `AGENTS.md` 的「本业务系统专属规范」自由区块（`<!-- END SUNNY-HARNESS MANAGED -->` 之后）追加一行：`- Multica 托管协作契约见 [docs/multica-collab.md](docs/multica-collab.md)。`（已存在则幂等跳过）。
-4. **首次活库导表（可选）**：若用户已提供开发/测试库连接信息，调用 `aicoding-db-schema-export` 填充 `docs/database/`；否则记入人工待办，禁止手编字段。
+4. **首次活库导表与存量老仓只读挂载（按需）**：
+   - 若用户已提供开发/测试库连接信息，调用 `aicoding-db-schema-export` 填充 `docs/database/`；否则记入人工待办，禁止手编字段；
+   - 若 `.sunny-harness.json` 中 `stranglerMode: true` 且配置了 `legacyRefs`，执行 `fw legacy mount --repo-root .` 完成老后端/老前端稀疏只读挂载（`.legacy-ref/` 已被 `.gitignore` 忽略且受 `guard_write.py` 防写）。
 5. **自检与推送**：运行 `fw gate check --repo-root .`（确保 0 违规）→ commit → `git push origin feature/init-multica-harness` → 建 MR 交人工合并。

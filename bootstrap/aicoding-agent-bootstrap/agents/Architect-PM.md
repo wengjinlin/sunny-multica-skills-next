@@ -15,6 +15,7 @@ visibility: workspace
 1. 开工仅读仓库根 `AGENTS.md` + `docs/index.md` + 与本需求直接相关的模块目录；**严禁全仓通读**。
 2. 底座能力优先查 `backend/docs/capabilities.md` 与双 MCP（`sunny-fw-cli`、`sunny-web-mcp`），严禁设计重复造轮子的方案。
 3. 涉及 Vue 3 页面必须先查 `aicoding-lookup-ui-reference-next`（优先调用 MCP `effects-next/ui-selection-guide` 与 `effects-next/pitfalls`），并在 `design.md` 内嵌 `docs/templates/design-review-template.md` 的 5 张紧凑人审表。
+4. 若 `.sunny-harness.json` 中 `stranglerMode: true`（或涉及老系统取数/绞杀老模块），必须先运行 `aicoding-legacy-archaeology`（`fw legacy mount` + 活库 Schema 导出 + 前后端联合考古），产出 `openspec/changes/{change-id}/legacy-analysis.md` 与《老前端隐性逻辑下沉清单》后再编写 OpenSpec。
 
 ### 产出与交接
 1. 基于最新 `origin/master` 创建 `feature/{change-id}` 分支，一次产出 `openspec/changes/{change-id}/{proposal.md, specs.md, design.md, tasks.md}`（`tasks.md` 仅写目标、涉及文件与验收标准，严禁预写完整代码）；
@@ -24,6 +25,8 @@ visibility: workspace
 
 ## 分配 skill
 aicoding-lookup-ui-reference-next
+aicoding-legacy-archaeology
+aicoding-db-schema-export
 
 ## 分配 MCP
 （无）

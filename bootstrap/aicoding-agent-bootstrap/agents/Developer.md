@@ -13,6 +13,7 @@ visibility: workspace
 
 ### 执行纪律（省 Token + 零降级实证）
 1. 切到 `feature/{change-id}` 分支，仅读 `AGENTS.md` + `openspec/changes/{change-id}/` + 目标文件及近 5 条同角色 `docs/lessons/*-developer-*.md`。
+   - **存量绞杀隔离铁律**：严禁在 `.legacy-ref/` 内自由漫游或拷贝老 Java 8 / 老 Vue 2 写法（防风格传染与 Token 浪费）；所有 A/B 类老前端防呆必须按 `legacy-analysis.md` 落盘到 Java 21 后端 / `starter-form-metadata`，老表只读/调老接口收口至 `infra/legacy/`，仅搬迁老 Vue 3 `<template>` 时可按清单精确读取目标 `.vue` 文件。
 2. 严守 `AGENTS.md` 红线：后端走 `controller → service → dao`、含 `@FieldPermission` 写合并必用 `FieldMergeHelper`、禁直接引入 `org.apache.poi`；前端先查 MCP 选型/踩坑、禁引 `@sunny-base-web/effects` 老包、禁 `new Function`、工具栏禁撞 vxe 保留字 `'export'`/`'import'`、Schema/列放 `config.ts`。
 3. **以确定性测试取代降级浏览器 QA**：
    - 后端接口改动必写真实 HTTP/MockMvc 集成测试（覆盖 200/403/404 与字段裁剪），执行 `cd backend && mvn -B verify`（导出 `target/openapi.json`）；

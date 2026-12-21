@@ -25,5 +25,5 @@ metadata:
 - **④ 人工窗口**：渲染 [`references/human-checklist.md`](references/human-checklist.md) 等用户回复「完成」，以 `multica repo add/checkout` 幂等验通。
 - **⑤ 建项目**：调用 `aicoding-project-init`。
 - **⑥ 编排层**：调用 `aicoding-orchestration-bootstrap`（配好 Mika `< 80` 行快速通道 + 3 个 Autopilot）。
-- **⑦ 叠加 Harness**：调用 `aicoding-harness-bootstrap`（识别 `.sunny-harness.json` → `fw harness sync` → 叠加 `docs/multica-collab.md` → `fw gate check` → push 建 MR）。
+- **⑦ 叠加 Harness**：调用 `aicoding-harness-bootstrap`（识别 `.sunny-harness.json` → `fw harness sync` → 若 `stranglerMode: true` 且配置 `legacyRefs` 则 `fw legacy mount` → 叠加 `docs/multica-collab.md` → `fw gate check` → push 建 MR）。
 - **⑧ 人审收尾**：汇报全部 UUID、缺失待办与 MR 链接，人审合并即上线。

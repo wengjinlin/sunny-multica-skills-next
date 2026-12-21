@@ -8,12 +8,13 @@
 
 ## 仓库结构
 
-### 1. `skills/` — 双模运行期技能（5 个，单机会话 & Multica 通用）
+### 1. `skills/` — 双模运行期技能（6 个，单机会话 & Multica 通用）
 
 | 技能 | 定位 | 适用模式 |
 | --- | --- | --- |
 | `aicoding-lookup-ui-reference-next` | 前端 UI 选型与避坑薄路由：优先调用 `@sunny-base-web/mcp` 的 `effects-next/ui-selection-guide` 与 `effects-next/pitfalls`（单一数据源在前端仓），支持无 MCP 时离线速查 | 单机 + Multica（Architect-PM / Developer / Reviewer） |
-| `aicoding-db-schema-export` | 活库表结构导出：连开发/测试库导出表/列/索引/约束/注释至 `docs/database/`（唯一权威通道，禁止手写连接脚本） | 单机 + Multica（Developer / 初始化） |
+| `aicoding-legacy-archaeology` | **存量前后端联合考古与防呆下沉**：`fw legacy mount` 只读挂载老后端/老 Vue 2/老 Vue 3 + 活库导表 + 定向扒取老前端 5 类隐性逻辑并按 A/B/C 下沉至 Java 21 后端与 `starter-form-metadata`，产出 `legacy-analysis.md` | 单机 + Multica（Architect-PM） |
+| `aicoding-db-schema-export` | 活库表结构导出：连开发/测试库导出表/列/索引/约束/注释至 `docs/database/`（唯一权威通道，禁止手写连接脚本） | 单机 + Multica（Architect-PM / Developer / 初始化） |
 | `aicoding-harness-audit` | 结构文档增量对账：对比 `docs/index.md` 基线 commit 至 `origin/master` 的 diff，同步模块字典/术语/能力表（Multica 走 MR，单机输出 diff/分支） | 单机手动 + Multica 周级 Autopilot（DocKeeper） |
 | `aicoding-human-test-retro` | 人工测试报告复盘归因：消费 `docs/human-test-reports/` 未读报告，四源证据链归因并生成零冲突碎片 `docs/lessons/{YYYYMMDD}-{role}-{slug}.md`，复盘后自动归档 | 单机手动 + Multica 周级 Autopilot（DocKeeper） |
 | `aicoding-browser-qa-optional` | **可选按需**本地浏览器 QA（已移出默认流水线，不再强制阻塞）；适配 Vite `pnpm dev` + `VITE_BACKEND_ORIGIN`，仅需深度页面巡检时手动触发 | 按需手动触发 |
