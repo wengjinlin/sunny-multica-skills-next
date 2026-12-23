@@ -1,6 +1,6 @@
 # sunny-multica-skills-next
 
-新一代 **Vue 3（`@sunny-base-web/effects-next`）+ Java 21（`sunny-framework`）** 全栈 AI Harness v3.0 技能与 Multica 编排仓库（与老系统 `sunny-multica-skills` 彻底隔离）。
+新一代 **Vue 3（`@sunny-base-web/effects-next`）+ Java 21（`sunny-framework`）** 全栈 AI Harness v3.1 技能与 Multica 编排仓库（与老系统 `sunny-multica-skills` 彻底隔离）。
 
 > **核心理念**：一套平台无关的仓库内核（由 `sf-cli` 生成、`fw harness sync` 无损刷新），原生兼容 **单机会话开发（Antigravity / Claude Code / Codex / Cursor）** 与 **Multica 多 Agent 托管运行**；通过 **4 角色瘦身 + Gate 0 机器 0-Token 门禁 + 取消降级浏览器 QA + MCP 按需查卡片**，将单需求 Token 消耗降低 50%~70%。
 
@@ -8,11 +8,12 @@
 
 ## 仓库结构
 
-### 1. `skills/` — 双模运行期技能（6 个，单机会话 & Multica 通用）
+### 1. `skills/` — 双模运行期技能（7 个，单机会话 & Multica 通用）
 
 | 技能 | 定位 | 适用模式 |
 | --- | --- | --- |
-| `aicoding-lookup-ui-reference-next` | 前端 UI 选型与避坑薄路由：优先调用 `@sunny-base-web/mcp` 的 `effects-next/ui-selection-guide` 与 `effects-next/pitfalls`（单一数据源在前端仓），支持无 MCP 时离线速查 | 单机 + Multica（Architect-PM / Developer / Reviewer） |
+| `aicoding-fullstack-autopilot` | **工具无关单机全托管编排协议（v3.1）**：固化「需求澄清与 OpenSpec → 后端子 Agent → 全新干净上下文前端子 Agent → Gate 0 机器门禁 → 只读 Reviewer（最多 2 轮自动返工）」闭环，原生适配 Antigravity / Claude Code / Codex / Cursor | 单机多工具全托管（与仓内 `.harness/skills/` 同源） |
+| `aicoding-lookup-ui-reference-next` | 前端 UI 选型与避坑薄路由（v3.1）：MCP 优先，无 MCP 时通过 `pnpm ui:card` / `pnpm ui:search` 零依赖直读本地权威卡片，再回退样板页与 `.d.ts` | 单机 + Multica（Architect-PM / Developer / Reviewer） |
 | `aicoding-legacy-archaeology` | **存量前后端联合考古与防呆下沉**：`fw legacy mount` 只读挂载老后端/老 Vue 2/老 Vue 3 + 活库导表 + 定向扒取老前端 5 类隐性逻辑并按 A/B/C 下沉至 Java 21 后端与 `starter-form-metadata`，产出 `legacy-analysis.md` | 单机 + Multica（Architect-PM） |
 | `aicoding-db-schema-export` | 活库表结构导出：连开发/测试库导出表/列/索引/约束/注释至 `docs/database/`（唯一权威通道，禁止手写连接脚本） | 单机 + Multica（Architect-PM / Developer / 初始化） |
 | `aicoding-harness-audit` | 结构文档增量对账：对比 `docs/index.md` 基线 commit 至 `origin/master` 的 diff，同步模块字典/术语/能力表（Multica 走 MR，单机输出 diff/分支） | 单机手动 + Multica 周级 Autopilot（DocKeeper） |
@@ -59,4 +60,4 @@ multica agent skills add <Mika-ID> --skill-ids <skill-id>
 ```
 
 ## 单机会话直接复用
-单机使用 Antigravity / Claude Code / Codex / Cursor 开发由 `sf-cli new ... --frontend vue3` 生成的仓库时，仓库已自带全部内核（`AGENTS.md` / `REVIEW.md` / `.mcp.json` / `.claude/hooks/guard_write.py` / `fw gate check`）；如需活库导表、文档对账或测试复盘，将本仓库 `skills/` 放入全局技能目录即可口头触发。
+单机使用 Antigravity / Claude Code / Codex / Cursor 开发由 `sf-cli new ... --frontend vue3` 生成的仓库时，仓库已自带全部 v3.1 内核（`AGENTS.md` / `REVIEW.md` / `.mcp.json` / `.harness/agents/*` / `.harness/skills/aicoding-fullstack-autopilot/` / `fw gate check` 含 `FE-UI-LAYER-01`）；首次克隆执行 `fw harness doctor --fix` 与 `fw harness init --tool <claude|cursor|antigravity|codex>` 即可 10 秒完成对齐；如需全局复用，将本仓库 `skills/` 放入全局技能目录即可。
